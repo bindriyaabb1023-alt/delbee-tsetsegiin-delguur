@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дэлбээ Цэцгийн Дэлгүүр | Delbee Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0a2e22',
+                            primary: '#0f3d2e',
+                            olive: '#657153',
+                            light: '#184e3c',
+                            pink: '#f4a6c1',
+                            lilac: '#d8b4d8',
+                            softpink: '#fcebf0',
+                            cream: '#faf7f2',
+                            gold: '#f9f3b8'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        script: ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0a2e22 0%, #0f3d2e 55%, #2c4c3b 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(15, 61, 46, 0.15), 0 10px 10px -5px rgba(15, 61, 46, 0.04);
+        }
+        .zoomable-img {
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- 1. Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-primary/95 backdrop-blur-md border-b border-brand-light/30 shadow-lg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <button type="button" onclick="openLogoModal()" title="Delbee Store" class="group flex items-center space-x-3 text-left focus:outline-none">
+                        <div class="w-12 h-12 bg-brand-olive rounded-full flex items-center justify-center p-1.5 border-2 border-brand-gold/50 group-hover:border-brand-lilac transition duration-300 shadow-md overflow-hidden relative">
+                            <svg class="w-9 h-9" viewBox="0 0 100 100">
+                                <rect width="100" height="100" rx="50" fill="#657153"/>
+                                <text x="16" y="65" font-family="Georgia, serif" font-style="italic" font-size="48" fill="#f9f3b8">D</text>
+                                <g transform="translate(68, 42)">
+                                    <circle cx="0" cy="-12" r="8" fill="#d8b4d8"/>
+                                    <circle cx="11" cy="-4" r="8" fill="#d8b4d8"/>
+                                    <circle cx="7" cy="9" r="8" fill="#d8b4d8"/>
+                                    <circle cx="-7" cy="9" r="8" fill="#d8b4d8"/>
+                                    <circle cx="-11" cy="-4" r="8" fill="#d8b4d8"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#f9f3b8"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold tracking-tight block text-brand-gold leading-none group-hover:text-white transition">Delbee</span>
+                            <span class="text-[10px] tracking-[0.25em] text-brand-lilac font-sans uppercase font-semibold">Flower Store</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#hero" class="text-white hover:text-brand-pink transition duration-150 py-2">Эхлэл</a>
+                    <a href="#products" class="text-gray-200 hover:text-brand-pink transition duration-150 py-2">Бүтээгдэхүүн</a>
+                    <a href="#sale" class="text-brand-pink hover:text-white transition duration-150 py-2 flex items-center gap-1 font-semibold">
+                        <i class="fa-solid fa-tags text-xs"></i> Хямдралтай
+                    </a>
+                    <a href="#custom-bouquet" class="text-brand-gold hover:text-white transition duration-150 py-2 flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> Баглаа зохиох
+                    </a>
+                    <a href="#about" class="text-gray-200 hover:text-brand-pink transition duration-150 py-2">Бидний тухай</a>
+                    <a href="#order" class="bg-brand-pink text-brand-dark hover:bg-white px-5 py-2.5 rounded-full font-semibold transition duration-200 shadow-md">Захиалга өгөх</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" type="button" class="text-gray-200 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark px-4 pt-2 pb-6 space-y-3 border-t border-brand-light/30">
+            <a href="#hero" class="block text-white hover:text-brand-pink py-2 text-base font-medium">Эхлэл</a>
+            <a href="#products" class="block text-gray-300 hover:text-brand-pink py-2 text-base font-medium">Бүтээгдэхүүн</a>
+            <a href="#sale" class="block text-brand-pink hover:text-white py-2 text-base font-semibold">🏷️ Хямдралтай бараа</a>
+            <a href="#custom-bouquet" class="block text-brand-gold hover:text-white py-2 text-base font-medium">✨ Өөрөө баглаа зохиох</a>
+            <a href="#about" class="block text-gray-300 hover:text-brand-pink py-2 text-base font-medium">Бидний тухай</a>
+            <a href="#order" class="block text-center bg-brand-pink text-brand-dark font-semibold px-4 py-2.5 rounded-full shadow hover:bg-white">Захиалга өгөх</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 2. Hero Section -->
+        <section id="hero" class="relative gradient-bg text-white overflow-hidden py-16 lg:py-28">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#f4a6c1_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-brand-gold text-xs uppercase tracking-widest font-semibold">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Шинэхэн & Үзэсгэлэнт цэцэгс</span>
+                        </div>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                            Амьдралд тань өнгө,<br class="hidden sm:inline"/>
+                            <span class="text-brand-pink italic">баяр баясгалан</span> бэлэглэнэ
+                        </h1>
+                        <p class="text-gray-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                            "Дэлбээ" цэцгийн дэлгүүр нь хамгийн шинэ, чанартай цэцэгсээр сэтгэлийн нандин бүхнийг илэрхийлэх чамин баглааг урлан хүргэж байна. Та бэлэн баглаанаас сонгох эсвэл өөрийн хүссэнээр баглаагаа зохиох боломжтой.
+                        </p>
+                        <div class="pt-4 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                            <a href="#products" class="bg-brand-pink text-brand-dark hover:bg-white text-center font-semibold px-7 py-4 rounded-full shadow-lg hover:shadow-xl transition duration-300 text-sm tracking-wide uppercase">
+                                Цэцэгс үзэх
+                            </a>
+                            <a href="#sale" class="bg-red-500/90 hover:bg-red-500 text-white text-center font-semibold px-7 py-4 rounded-full shadow-lg transition duration-300 text-sm tracking-wide uppercase">
+                                <i class="fa-solid fa-percent mr-1"></i> Хямдралтай цэцэгс
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Banner Image Container -->
+                    <div class="relative flex justify-center">
+                        <div class="relative w-full max-w-md lg:max-w-none">
+                            <div class="absolute -inset-4 bg-brand-pink/20 rounded-3xl blur-xl"></div>
+                            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Дэлбээ цэцгийн дэлгүүрийн баглаа" 
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1000&q=80';"
+                                 onclick="openImageModal(this.src, 'Дэлбээ Цэцгийн Дэлгүүр — Шинэхэн Баглаа')"
+                                 class="zoomable-img relative rounded-2xl shadow-2xl object-cover w-full h-[380px] sm:h-[460px] border-2 border-white/10">
+                            
+                            <!-- Floating Card Badge -->
+                            <div class="absolute -bottom-6 -left-6 bg-white text-gray-800 p-4 rounded-2xl shadow-xl hidden sm:flex items-center space-x-3 border border-gray-100">
+                                <div class="w-10 h-10 bg-brand-softpink text-brand-primary rounded-full flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-truck-fast text-lg text-brand-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-gray-900">Түргэн Хүргэлт</p>
+                                    <p class="text-[11px] text-gray-500">Хот дотор</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Product Catalog -->
+        <section id="products" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest bg-brand-softpink px-3 py-1 rounded-full">Манай цэцэгс</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-3">Цэцэгсийн төрөл & Баглаа</h2>
+                <p class="text-xs text-gray-500 mt-2">Зураг дээр дарж томруулж харах боломжтой</p>
+                <div class="w-16 h-1 bg-brand-pink mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                <button type="button" onclick="filterProducts('all', this)" class="filter-btn bg-brand-primary text-white px-5 py-2 rounded-full text-sm font-medium transition duration-200 shadow-sm">Бүгд</button>
+                <button type="button" onclick="filterProducts('sale-item', this)" class="filter-btn bg-white text-red-600 border border-red-200 hover:bg-red-50 px-5 py-2 rounded-full text-sm font-semibold transition duration-200">🔥 Хямдралтай</button>
+                <button type="button" onclick="filterProducts('rose', this)" class="filter-btn bg-white text-gray-600 hover:bg-brand-softpink hover:text-brand-primary px-5 py-2 rounded-full text-sm font-medium transition duration-200">Сарнай баглаа</button>
+                <button type="button" onclick="filterProducts('spring', this)" class="filter-btn bg-white text-gray-600 hover:bg-brand-softpink hover:text-brand-primary px-5 py-2 rounded-full text-sm font-medium transition duration-200">Хаврын цэцэгс</button>
+                <button type="button" onclick="filterProducts('mix', this)" class="filter-btn bg-white text-gray-600 hover:bg-brand-softpink hover:text-brand-primary px-5 py-2 rounded-full text-sm font-medium transition duration-200">Холимог баглаа</button>
+                <button type="button" onclick="filterProducts('pot', this)" class="filter-btn bg-white text-gray-600 hover:bg-brand-softpink hover:text-brand-primary px-5 py-2 rounded-full text-sm font-medium transition duration-200">Тасалгааны цэцэг</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7" id="product-grid">
+                
+                <!-- Product 1: Ягаан Сарнай -->
+                <div class="product-item rose bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80" alt="Ягаан Сарнай" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Ягаан Сарнай - 120,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 right-3 bg-brand-pink text-brand-dark text-xs font-bold px-3 py-1 rounded-full shadow">Bestseller</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Ягаан Сарнай</h3>
+                            <p class="text-xs text-gray-500 mt-1">Зөөлөн ягаан сарнайн баглаа</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">120,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Ягаан Сарнай (120,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Улаан Сарнай -->
+                <div class="product-item rose bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80" alt="Улаан Сарнай" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Улаан Сарнай - 140,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Хит</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Улаан Сарнай</h3>
+                            <p class="text-xs text-gray-500 mt-1">Тансаг улаан сарнайн баглаа</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">140,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Улаан Сарнай (140,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Алтанзул -->
+                <div class="product-item spring bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80" alt="Алтанзул" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Алтанзул (Тюльпан) - 110,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                        <span class="absolute top-3 right-3 bg-brand-lilac text-brand-dark text-xs font-bold px-3 py-1 rounded-full shadow">Шинэ</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Алтанзул</h3>
+                            <p class="text-xs text-gray-500 mt-1">Тюльпан цэцгийн баглаа</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">110,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Алтанзул (110,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Эрхэмсэг Баглаа -->
+                <div class="product-item mix bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80" alt="Эрхэмсэг Баглаа" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Эрхэмсэг Баглаа - 95,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Эрхэмсэг Баглаа</h3>
+                            <p class="text-xs text-gray-500 mt-1">Түүвэр цэцэгсийн чамин холимог зохиомж</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">95,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Эрхэмсэг Баглаа (95,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Наранцэцгийн Баглаа -->
+                <div class="product-item spring bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=700&q=80" alt="Наранцэцгийн Баглаа" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Наранцэцгийн Баглаа - 80,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Наранцэцгийн Баглаа</h3>
+                            <p class="text-xs text-gray-500 mt-1">Эерэг энерги бэлэглэх шинэхэн наранцэцэг</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">80,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Наранцэцгийн Баглаа (80,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Цагаан Сарнай -->
+                <div class="product-item rose bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=700&q=80" alt="Цагаан Сарнай" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Цагаан Сарнай - 150,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Цагаан Сарнай</h3>
+                            <p class="text-xs text-gray-500 mt-1">Ариун сэтгэлийн илэрхийлэл сарнай</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">150,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Цагаан Сарнай (150,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7: Өнгөт Баглаа -->
+                <div class="product-item mix bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" alt="Өнгөт Баглаа" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Өнгөт Баглаа - 135,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Өнгөт Баглаа</h3>
+                            <p class="text-xs text-gray-500 mt-1">Зөөлөн өнгөний зохицолтой сонгодог баглаа</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">135,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Өнгөт Баглаа (135,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8: Жижиг баглаа -->
+                <div class="product-item pot bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover flex flex-col">
+                    <div class="relative h-60 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1567696153798-9111f9cd3d0d?auto=format&fit=crop&w=700&q=80" alt="Жижиг баглаа" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Жижиг баглаа - 23,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900">Жижиг баглаа</h3>
+                            <p class="text-xs text-gray-500 mt-1">Хайртай дүү, охиндоо өгөхөд тохиромжтой</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <span class="font-bold text-lg text-brand-primary">23,000 ₮</span>
+                            <button type="button" onclick="selectProduct('Жижиг баглаа (23,000₮)')" class="bg-brand-softpink text-brand-primary hover:bg-brand-primary hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                <span>Захиалах</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3.5 ХЯМДРАЛТАЙ БАРАА ЦЭС (Sale Section) -->
+        <section id="sale" class="py-20 bg-gradient-to-b from-[#fdf2f5] to-brand-cream border-y border-brand-pink/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 bg-red-600 text-white font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full shadow">
+                        <i class="fa-solid fa-fire"></i> Онцгой хямдрал
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-3">Хямдралтай цэцэгс & баглаа</h2>
+                    <p class="text-gray-600 text-sm mt-2">Шинэхэн цэцэгсийн улирлын болон багцын хямдралтай сонголтууд</p>
+                    <div class="w-16 h-1 bg-red-500 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                    <!-- Sale Item 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border-2 border-red-100 card-hover flex flex-col">
+                        <div class="relative h-60 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=80" alt="Хямдралтай Сарнайн Багц" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Сарнайн Хямдралтай Багц - 96,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">-20%</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-gray-900">Сарнайн Багц</h3>
+                                <p class="text-xs text-gray-500 mt-1">11 ширхэг сарнай + бэлгийн карт</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-400 line-through block">120,000 ₮</span>
+                                    <span class="font-bold text-lg text-red-600">96,000 ₮</span>
+                                </div>
+                                <button type="button" onclick="selectProduct('ХЯМДРАЛТАЙ: Сарнайн Багц (96,000₮)')" class="bg-red-600 text-white hover:bg-brand-dark px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                    <span>Захиалах</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sale Item 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border-2 border-red-100 card-hover flex flex-col">
+                        <div class="relative h-60 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80" alt="Хаврын Тюльпан Баглаа" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Хаврын Тюльпан Баглаа - 76,500₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">-15%</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-gray-900">Хаврын Тюльпан</h3>
+                                <p class="text-xs text-gray-500 mt-1">Шинэхэн хаврын цэцэгсийн хямдралтай баглаа</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-400 line-through block">90,000 ₮</span>
+                                    <span class="font-bold text-lg text-red-600">76,500 ₮</span>
+                                </div>
+                                <button type="button" onclick="selectProduct('ХЯМДРАЛТАЙ: Хаврын Тюльпан (76,500₮)')" class="bg-red-600 text-white hover:bg-brand-dark px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                    <span>Захиалах</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sale Item 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border-2 border-red-100 card-hover flex flex-col">
+                        <div class="relative h-60 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=700&q=80" alt="Шар Наранцэцэг Багц" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Шар Наранцэцэг Багц - 60,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">-25%</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-gray-900">Шар Наранцэцэг</h3>
+                                <p class="text-xs text-gray-500 mt-1">Цоглог шар өнгийн баглаа + боолт</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-400 line-through block">80,000 ₮</span>
+                                    <span class="font-bold text-lg text-red-600">60,000 ₮</span>
+                                </div>
+                                <button type="button" onclick="selectProduct('ХЯМДРАЛТАЙ: Шар Наранцэцэг (60,000₮)')" class="bg-red-600 text-white hover:bg-brand-dark px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                    <span>Захиалах</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sale Item 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border-2 border-red-100 card-hover flex flex-col">
+                        <div class="relative h-60 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" alt="Зөөлөн Ягаан Багц" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80';" onclick="openImageModal(this.src, 'Зөөлөн Ягаан Багц - 88,000₮')" class="zoomable-img w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">-20%</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-gray-900">Зөөлөн Ягаан Багц</h3>
+                                <p class="text-xs text-gray-500 mt-1">Төрсөн өдөр, баяр ёслолын баглаа</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-400 line-through block">110,000 ₮</span>
+                                    <span class="font-bold text-lg text-red-600">88,000 ₮</span>
+                                </div>
+                                <button type="button" onclick="selectProduct('ХЯМДРАЛТАЙ: Зөөлөн Ягаан Багц (88,000₮)')" class="bg-red-600 text-white hover:bg-brand-dark px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center space-x-1">
+                                    <span>Захиалах</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Custom Bouquet Builder -->
+        <section id="custom-bouquet" class="py-20 bg-brand-softpink/40 border-y border-brand-pink/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest bg-white px-3 py-1 rounded-full shadow-sm">Тусгай үйлчилгээ</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-3">Өөрийн хүссэн баглааг зохиох</h2>
+                    <p class="text-gray-600 text-sm mt-2">Дуртай цэцэгсийн тоо ширхэг, боодлын цаас болон туузны өнгийг сонгон өөрийн цор ганц баглааг бүтээгээрэй.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                    
+                    <!-- Зүүн тал: Цэцэг сонгох -->
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-gray-100 space-y-6">
+                        <h3 class="font-serif text-xl font-bold text-brand-dark border-b pb-3 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-brand-primary text-white text-xs flex items-center justify-center">1</span>
+                            Цэцэгсээ сонгох (Ширхэгээр)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="custom-flowers-list">
+                            <!-- Flower Item 1 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌹</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Улаан сарнай</p>
+                                        <p class="text-xs text-brand-primary font-semibold">7,000 ₮ / ш</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('redRose', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-redRose" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('redRose', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Flower Item 2 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌸</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Ягаан сарнай</p>
+                                        <p class="text-xs text-brand-primary font-semibold">7,000 ₮ / ш</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('pinkRose', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-pinkRose" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('pinkRose', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Flower Item 3 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🤍</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Цагаан сарнай</p>
+                                        <p class="text-xs text-brand-primary font-semibold">7,500 ₮ / ш</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('whiteRose', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-whiteRose" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('whiteRose', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Flower Item 4 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌷</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Алтанзул (Тюльпан)</p>
+                                        <p class="text-xs text-brand-primary font-semibold">6,500 ₮ / ш</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('tulip', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-tulip" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('tulip', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Flower Item 5 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌻</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Наранцэцэг</p>
+                                        <p class="text-xs text-brand-primary font-semibold">10,000 ₮ / ш</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('sunflower', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-sunflower" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('sunflower', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Flower Item 6 -->
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌿</span>
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-900">Чимэглэлийн навч (Гипсофила)</p>
+                                        <p class="text-xs text-brand-primary font-semibold">5,000 ₮ / багц</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="updateFlowerQty('gypsophila', -1)" class="w-8 h-8 rounded-lg bg-white border border-gray-200 hover:bg-brand-softpink font-bold text-gray-700">-</button>
+                                    <span id="qty-gypsophila" class="w-6 text-center font-bold text-sm">0</span>
+                                    <button type="button" onclick="updateFlowerQty('gypsophila', 1)" class="w-8 h-8 rounded-lg bg-brand-primary text-white hover:bg-brand-dark font-bold">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Боодлын цаас & Тууз сонгох -->
+                        <div class="pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-serif text-base font-bold text-brand-dark mb-3 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-brand-primary text-white text-xs flex items-center justify-center">2</span>
+                                    Боодлын цаасны өнгө (+5,000₮)
+                                </h4>
+                                <select id="wrap-paper" onchange="renderCustomSummary()" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                                    <option value="Зөөлөн ягаан цаас">Зөөлөн ягаан цаас</option>
+                                    <option value="Сүүн цагаан цаас">Сүүн цагаан цаас</option>
+                                    <option value="Чидун ногоон цаас">Чидун ногоон цаас</option>
+                                    <option value="Бор крафт цаас">Бор крафт цаас</option>
+                                    <option value="Хар алтлаг эмжээртэй цаас">Хар алтлаг эмжээртэй цаас</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <h4 class="font-serif text-base font-bold text-brand-dark mb-3 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-brand-primary text-white text-xs flex items-center justify-center">3</span>
+                                    Тууз болон мэндчилгээний карт
+                                </h4>
+                                <select id="ribbon-color" onchange="renderCustomSummary()" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                                    <option value="Торгон ягаан тууз + Карт">Торгон ягаан тууз + Карт</option>
+                                    <option value="Алтлаг шаргал тууз + Карт">Алтлаг шаргал тууз + Карт</option>
+                                    <option value="Цагаан торгон тууз + Карт">Цагаан торгон тууз + Карт</option>
+                                    <option value="Ногоон хилэн тууз + Карт">Ногоон хилэн тууз + Карт</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Баруун тал: Зохиосон баглааны тооцоо -->
+                    <div class="bg-brand-primary text-white rounded-3xl p-6 sm:p-8 shadow-xl sticky top-24">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+                            <h3 class="font-serif text-xl font-bold text-brand-gold">Таны баглаа</h3>
+                            <button type="button" onclick="resetCustomBouquet()" class="text-xs text-gray-300 hover:text-brand-pink underline">Цэвэрлэх</button>
+                        </div>
+
+                        <div id="custom-summary-list" class="space-y-2.5 text-sm min-h-[140px] text-gray-200">
+                            <p class="text-gray-400 italic text-xs py-6 text-center">Зүүн талаас цэцэгсээ нэмж баглаагаа бүрдүүлнэ үү...</p>
+                        </div>
+
+                        <div class="border-t border-white/15 mt-5 pt-4 space-y-2 text-xs text-gray-300">
+                            <div class="flex justify-between">
+                                <span>Боодлын цаас & тууз:</span>
+                                <span id="wrap-fee">0 ₮</span>
+                            </div>
+                            <div class="flex justify-between text-base font-bold text-white pt-2">
+                                <span>Нийт дүн:</span>
+                                <span id="custom-total-price" class="text-brand-gold text-xl">0 ₮</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="orderCustomBouquet()" class="mt-6 w-full bg-brand-pink hover:bg-white text-brand-dark font-bold py-3.5 rounded-xl shadow-lg transition duration-200 text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Энэ баглааг захиалах</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. About Us Section -->
+        <section id="about" class="bg-white py-20 border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Flower Shop Showcase Photos -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80" alt="Цэцгийн дэлгүүрийн баглааны урлан" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80';" onclick="openImageModal(this.src, 'Дэлбээ Цэцгийн Дэлгүүрийн Баглаа')" class="zoomable-img rounded-2xl shadow-md h-64 w-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" alt="Шинэ цэцэгсийн дэлгүүр" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=800&q=80';" onclick="openImageModal(this.src, 'Шинэхэн Цэцэгсийн Сонголт')" class="zoomable-img rounded-2xl shadow-md h-64 w-full object-cover mt-8">
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="space-y-6">
+                        <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest bg-brand-softpink px-3 py-1 rounded-full">Бидний тухай</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark">Дэлбээ цэцгийн дэлгүүр</h2>
+                        <p class="text-gray-600 leading-relaxed font-light">
+                            Баяр баясгалан, хайр энэрэл, сэтгэлийн нандин бүхнийг цэцгээр дамжуулан илэрхийлэхэд бид тусална. "Дэлбээ" цэцгийн дэлгүүр нь өдөр бүр шинээр ирэх байгалийн амьд цэцэгсээр мэргэжлийн флористийн уран сэтгэмжээр баглаа, чимэглэлийг бэлтгэдэг.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-brand-softpink text-brand-primary flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-leaf text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900">100% Шинэ цэцэгс</h4>
+                                    <p class="text-xs text-gray-500">Нийлүүлэлтийг тогтмол шинэчилдэг</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-brand-softpink text-brand-primary flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900">Захиалгат Баглаа</h4>
+                                    <p class="text-xs text-gray-500">Таны хүссэн дизайн ба өнгөөр</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Order & Contact Form -->
+        <section id="order" class="py-20 gradient-bg text-white relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-10">
+                    <span class="text-brand-pink font-semibold text-xs uppercase tracking-widest bg-white/10 px-3 py-1 rounded-full border border-white/20">Холбоо барих</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3">Захиалга өгөх</h2>
+                    <p class="text-gray-300 text-sm mt-2">Доорх формоор захиалга өгөхөд бид тантай шууд холбогдох болно.</p>
+                </div>
+
+                <!-- Contact / Order Form -->
+                <form id="flower-order-form" action="https://formspree.io/f/mdeepkaa" method="POST" class="bg-white text-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="name" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Овог нэр <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="Таны нэр" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm bg-gray-50">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Утасны дугаар <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" name="phone" required placeholder="8098XXXX" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm bg-gray-50">
+                        </div>
+                    </div>
+
+                    <!-- Selected Flower -->
+                    <div>
+                        <label for="product" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Сонгосон цэцэг / Захиалгын утга</label>
+                        <textarea id="product" name="product" rows="3" placeholder="Каталогоос сонгох эсвэл өөрийн зохиосон баглааны мэдээлэл энд орно" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm bg-brand-softpink/40 text-brand-primary font-medium"></textarea>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div>
+                        <label for="address" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Хүргүүлэх хаяг <span class="text-red-500">*</span></label>
+                        <input type="text" id="address" name="address" required placeholder="Хот дотор, ... байр / тоот" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent text-sm bg-gray-50">
+                    </div>
+
+                    <!-- Status Message -->
+                    <div id="form-status" class="hidden p-4 rounded-xl text-sm font-medium text-center"></div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-btn" class="w-full bg-brand-primary hover:bg-brand-dark text-white font-bold py-4 rounded-xl shadow-lg transition duration-300 flex items-center justify-center space-x-2 text-sm uppercase tracking-wider">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Захиалга илгээх</span>
+                    </button>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-brand-dark text-white border-t border-brand-light/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                
+                <!-- Logo & Short text -->
+                <div>
+                    <button type="button" onclick="openLogoModal()" class="flex items-center justify-center md:justify-start space-x-3 mb-2 mx-auto md:mx-0 group">
+                        <div class="w-9 h-9 bg-brand-olive rounded-full flex items-center justify-center p-1 border border-brand-gold/50 group-hover:scale-105 transition">
+                            <svg class="w-6 h-6" viewBox="0 0 100 100">
+                                <text x="18" y="68" font-family="Georgia, serif" font-style="italic" font-size="52" fill="#f9f3b8">D</text>
+                                <circle cx="70" cy="40" r="14" fill="#d8b4d8"/>
+                                <circle cx="70" cy="40" r="5" fill="#f9f3b8"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-brand-gold">Delbee Flower Store</span>
+                    </button>
+                    <p class="text-xs text-gray-400">Өнгө будаг бүхнийг тансаг баглаагаар илэрхийлнэ.</p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="text-xs text-gray-300 space-y-2">
+                    <p><i class="fa-solid fa-location-dot text-brand-pink mr-2"></i> Хот дотор хүргэлттэй</p>
+                    <p><i class="fa-solid fa-phone text-brand-pink mr-2"></i> +976 80987881</p>
+                    <p><i class="fa-solid fa-envelope text-brand-pink mr-2"></i> info@delbeeflowers.mn</p>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex justify-center md:justify-end space-x-4">
+                    <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-brand-pink hover:text-brand-dark transition duration-200">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-brand-pink hover:text-brand-dark transition duration-200">
+                        <i class="fa-brands fa-instagram text-sm"></i>
+                    </a>
+                    <a href="tel:+97680987881" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-brand-pink hover:text-brand-dark transition duration-200">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5 text-center text-[11px] text-gray-500">
+                &copy; 2026 Дэлбээ (Delbee Flower Store). Оюутны бие даалтын ажилд зориулав.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="image-modal" onclick="closeModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+            <button type="button" onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-brand-pink hover:text-brand-dark flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="bg-brand-olive flex items-center justify-center"></div>
+            <div class="p-4 bg-white text-center">
+                <p id="modal-caption" class="font-serif font-bold text-brand-dark text-lg"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        function openImageModal(src, caption) {
+            const modal = document.getElementById('image-modal');
+            const content = document.getElementById('modal-content');
+            const captionEl = document.getElementById('modal-caption');
+
+            content.innerHTML = `<img src="${src}" alt="${caption}" class="w-full max-h-[70vh] object-contain bg-gray-900">`;
+            captionEl.textContent = caption;
+            modal.classList.remove('hidden');
+        }
+
+        function openLogoModal() {
+            const modal = document.getElementById('image-modal');
+            const content = document.getElementById('modal-content');
+            const captionEl = document.getElementById('modal-caption');
+
+            content.innerHTML = `
+                <div class="w-full aspect-square bg-[#657153] flex flex-col items-center justify-center p-8 select-none">
+                    <svg viewBox="0 0 400 320" class="w-full max-w-[340px]">
+                        <path d="M135,95 C75,95 45,145 55,190 C65,235 125,230 165,175 C195,130 180,85 135,95 Z" fill="none" stroke="#f9f3b8" stroke-width="4.5"/>
+                        <path d="M145,110 L115,215" stroke="#f9f3b8" stroke-width="5" stroke-linecap="round"/>
+                        <text x="152" y="195" font-family="'Great Vibes', cursive" font-size="56" fill="#f9f3b8">elbee</text>
+                        <text x="180" y="242" font-family="'Great Vibes', cursive" font-size="52" fill="#f9f3b8">store</text>
+                        <g transform="translate(295, 135)">
+                            <circle cx="0" cy="-28" r="19" fill="#d8b4d8"/>
+                            <circle cx="27" cy="-9" r="19" fill="#d8b4d8"/>
+                            <circle cx="17" cy="23" r="19" fill="#d8b4d8"/>
+                            <circle cx="-17" cy="23" r="19" fill="#d8b4d8"/>
+                            <circle cx="-27" cy="-9" r="19" fill="#d8b4d8"/>
+                            <circle cx="0" cy="0" r="10" fill="#f9f3b8"/>
+                        </g>
+                    </svg>
+                </div>
+            `;
+            captionEl.textContent = "Delbee Store";
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function selectProduct(productName) {
+            const productInput = document.getElementById('product');
+            if (productInput) {
+                productInput.value = productName;
+            }
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filterProducts(category, btnElement) {
+            if (category === 'sale-item') {
+                document.getElementById('sale').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const items = document.querySelectorAll('.product-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-primary', 'text-white', 'shadow-sm');
+                if (!btn.textContent.includes('Хямдралтай')) {
+                    btn.classList.add('bg-white', 'text-gray-600');
+                }
+            });
+
+            if (btnElement) {
+                btnElement.classList.remove('bg-white', 'text-gray-600');
+                btnElement.classList.add('bg-brand-primary', 'text-white', 'shadow-sm');
+            }
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        const flowerCatalog = {
+            redRose: { name: 'Улаан сарнай', price: 7000, qty: 0 },
+            pinkRose: { name: 'Ягаан сарнай', price: 7000, qty: 0 },
+            whiteRose: { name: 'Цагаан сарнай', price: 7500, qty: 0 },
+            tulip: { name: 'Алтанзул (Тюльпан)', price: 6500, qty: 0 },
+            sunflower: { name: 'Наранцэцэг', price: 10000, qty: 0 },
+            gypsophila: { name: 'Чимэглэлийн навч', price: 5000, qty: 0 }
+        };
+
+        function updateFlowerQty(key, change) {
+            if (!flowerCatalog[key]) return;
+            flowerCatalog[key].qty = Math.max(0, flowerCatalog[key].qty + change);
+            document.getElementById(`qty-${key}`).textContent = flowerCatalog[key].qty;
+            renderCustomSummary();
+        }
+
+        function renderCustomSummary() {
+            const listEl = document.getElementById('custom-summary-list');
+            const wrapFeeEl = document.getElementById('wrap-fee');
+            const totalEl = document.getElementById('custom-total-price');
+
+            let html = '';
+            let flowersSubtotal = 0;
+            let totalCount = 0;
+
+            for (const key in flowerCatalog) {
+                const item = flowerCatalog[key];
+                if (item.qty > 0) {
+                    const lineTotal = item.qty * item.price;
+                    flowersSubtotal += lineTotal;
+                    totalCount += item.qty;
+                    html += `
+                        <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded-lg">
+                            <span>${item.name} <b class="text-brand-gold">x${item.qty}</b></span>
+                            <span class="font-semibold">${lineTotal.toLocaleString()} ₮</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (totalCount === 0) {
+                listEl.innerHTML = `<p class="text-gray-400 italic text-xs py-6 text-center">Зүүн талаас цэцэгсээ нэмж баглаагаа бүрдүүлнэ үү...</p>`;
+                wrapFeeEl.textContent = '0 ₮';
+                totalEl.textContent = '0 ₮';
+                return;
+            }
+
+            const wrapPaper = document.getElementById('wrap-paper').value;
+            const ribbon = document.getElementById('ribbon-color').value;
+            const wrapFee = 5000;
+            const grandTotal = flowersSubtotal + wrapFee;
+
+            html += `
+                <div class="pt-2 text-xs text-brand-pink space-y-1">
+                    <p>• Боодол: ${wrapPaper}</p>
+                    <p>• Тууз: ${ribbon}</p>
+                </div>
+            `;
+
+            listEl.innerHTML = html;
+            wrapFeeEl.textContent = `${wrapFee.toLocaleString()} ₮`;
+            totalEl.textContent = `${grandTotal.toLocaleString()} ₮`;
+        }
+
+        function resetCustomBouquet() {
+            for (const key in flowerCatalog) {
+                flowerCatalog[key].qty = 0;
+                document.getElementById(`qty-${key}`).textContent = '0';
+            }
+            renderCustomSummary();
+        }
+
+        function orderCustomBouquet() {
+            let itemsText = [];
+            let subtotal = 0;
+
+            for (const key in flowerCatalog) {
+                const item = flowerCatalog[key];
+                if (item.qty > 0) {
+                    itemsText.push(`${item.name} (${item.qty}ш)`);
+                    subtotal += item.qty * item.price;
+                }
+            }
+
+            if (itemsText.length === 0) {
+                alert('Та эхлээд баглаандаа орох цэцэгсээ сонгоно уу!');
+                return;
+            }
+
+            const wrapPaper = document.getElementById('wrap-paper').value;
+            const ribbon = document.getElementById('ribbon-color').value;
+            const total = subtotal + 5000;
+
+            const orderSummary = `ЗАХИАЛГАТ БАГЛАА: ${itemsText.join(', ')} | Боодол: ${wrapPaper}, ${ribbon} | Нийт үнэ: ${total.toLocaleString()}₮`;
+            selectProduct(orderSummary);
+        }
+
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        const orderForm = document.getElementById('flower-order-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        if (orderForm) {
+            orderForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Илгээж байна...</span>';
+
+                try {
+                    const response = await fetch(orderForm.action, {
+                        method: 'POST',
+                        body: new FormData(orderForm),
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    formStatus.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-800');
+                    if (response.ok) {
+                        formStatus.classList.add('bg-green-100', 'text-green-800');
+                        formStatus.textContent = 'Баярлалаа! Таны захиалга амжилттай илгээгдлээ. Бид тантай удахгүй холбогдох болно.';
+                        orderForm.reset();
+                    } else {
+                        formStatus.classList.add('bg-red-100', 'text-red-700');
+                        formStatus.textContent = 'Уучлаарай, захиалга илгээхэд алдаа гарлаа. Та утсаар холбогдоно уу.';
+                    }
+                } catch (error) {
+                    formStatus.classList.remove('hidden');
+                    formStatus.classList.add('bg-red-100', 'text-red-700');
+                    formStatus.textContent = 'Сүлжээний алдаа гарлаа. Та дахин оролдоно уу.';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Захиалга илгээх</span>';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
